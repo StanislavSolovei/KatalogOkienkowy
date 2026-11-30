@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:KatalogOkienkowy"
         mc:Ignorable="d"
-        Title="KatalogOkienkowy" Height="550" Width="900">
+        Title="KatalogOkienkowy" Height="550" Width="900" Closing="ZamykanieOkna">
     <!-- nowy layout w oparciu o grid -->
     <Grid Margin="10">
         <Grid.RowDefinitions>
@@ -79,8 +79,8 @@
             </StackPanel>
 
             <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal">
-                <Button Content="Usun" Height="30" Width="200" x:Name="UsunProdukty" Margin="0, 0, 5, 0"/>
-                <Button Content="Zamknij" Height="30" Width="200" x:Name="ZamknijProdukty" Margin="0, 0, 5, 0"/>
+                <Button Content="Usun" Height="30" Width="200" Click="UsunProdukt" x:Name="UsunProdukty" Margin="0, 0, 5, 0"/>
+                <Button Content="Zamknij" Height="30" Width="200" Click="ZamknijProgram" x:Name="ZamknijProdukty" Margin="0, 0, 5, 0"/>
             </StackPanel>
         </Grid>
     </Grid>

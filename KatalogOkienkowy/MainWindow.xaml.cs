@@ -16,11 +16,12 @@ namespace KatalogOkienkowy
     /// </summary>
     public partial class MainWindow : Window
     {
+        private List<Produkt> produkty;
         public MainWindow()
         {
             InitializeComponent();
 
-            List<Produkt> produkty = new List<Produkt>()
+            produkty = new List<Produkt>()
             {
                 new Produkt("Procesor Intel Core i9", 1500.00, "Procesory", 10),
                 new Produkt("Karta graficzna NVIDIA GeForce RTX 3080", 4000.00, "Karty graficzne", 5),
@@ -37,6 +38,36 @@ namespace KatalogOkienkowy
             dopisek.Text = "To zostało dodane bezpośrednio w kodzie C#";
             dopisek.FontSize = 14;
             //GlownyStackPanel.Children.Add(dopisek);
+            AktualizujStatystyki();
+        }
+
+        private void AktualizujStatystyki()
+        {
+            EtykietaLiczbyProduktow.Text = produkty.Count.ToString();
+            EtykietaWartoscMagazyn.Text = $"{Produkt.ObliczWartoscMagazynu(produkty):f2} zł";
+        }
+
+        private void ZamknijProgram(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+
+        private void UsunProdukt(object sender, RoutedEventArgs e)
+        {
+            if(produkty.Count > 0)
+            {
+                produkty.RemoveAt(produkty.Count - 1);
+                AktualizujStatystyki();
+            }
+        }
+
+        private void ZamykanieOkna(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            MessageBoxResult result = MessageBox.Show("Zamknąć katalog?", "Zamykanie", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (result == MessageBoxResult.No)
+            {
+                e.Cancel = true;
+            }
         }
     }
 }

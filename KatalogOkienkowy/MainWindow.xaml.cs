@@ -56,8 +56,22 @@ namespace KatalogOkienkowy
         {
             if(produkty.Count > 0)
             {
-                produkty.RemoveAt(produkty.Count - 1);
-                AktualizujStatystyki();
+                Produkt currentProduct = produkty[produkty.Count - 1];
+                MessageBoxResult result = MessageBox.Show($"Czy napewno chcesz usunąć produkt: {currentProduct.Nazwa}?", "Usuwanie produktu", 
+                    MessageBoxButton.YesNo, MessageBoxImage.Question);
+                if (result == MessageBoxResult.Yes) 
+                { 
+                    produkty.RemoveAt(produkty.Count - 1);
+                    UsunProdukty.IsEnabled = produkty.Count > 0;
+                    AktualizujStatystyki();
+                } else
+                {
+                    return;
+                }
+            }
+            else
+            {
+                MessageBox.Show("Nie zostało produktów jakich można usunąc", "Brak produktów", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 

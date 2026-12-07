@@ -39,6 +39,7 @@ namespace KatalogOkienkowy
             dopisek.FontSize = 14;
             //GlownyStackPanel.Children.Add(dopisek);
             AktualizujStatystyki();
+            DodajProdukty.IsEnabled = true;
         }
 
         private void AktualizujStatystyki()
@@ -82,6 +83,73 @@ namespace KatalogOkienkowy
             {
                 e.Cancel = true;
             }
+        }
+
+        private void NowyProduktZmianaKategorii(object sender, SelectionChangedEventArgs e)
+        {
+            if(ComboBoxKategoriaProduktu.SelectedItem is ComboBoxItem selectedItem)
+            {
+                string wybranaKategoria = selectedItem.Content.ToString() ?? "Bez kategorii";
+                GenerujPodlad();
+            }
+        }
+
+        private void ZmianaDostepnosci(object sender, RoutedEventArgs e)
+        {
+            if(CheckBoxCzyProduktDostepny.IsChecked == true)
+            {
+                CheckBoxCzyProduktDostepny.Content = "Produkt dostępny";
+            } else
+            {
+                CheckBoxCzyProduktDostepny.Content = "Produkt niedostępny";
+            }
+            GenerujPodlad();
+        }
+
+        private void ZmianaTekstu(object sender, TextChangedEventArgs e)
+        {
+            TextBox pole = (TextBox)sender;
+
+            if (pole == TextBoxNazwaProduktu)
+            {
+                bool poprawneDane = !string.IsNullOrWhiteSpace(pole.Text);
+                pole.Background = poprawneDane ? Brushes.White : Brushes.MistyRose;
+                DodajProdukty.IsEnabled = poprawneDane;
+            }
+
+            if (pole == TextBoxCenaProduktu || pole == TextBoxIloscProduktu)
+            {
+                bool poprawneDane = true;
+                if (pole.Text == "") poprawneDane = false;
+                if (double.TryParse(pole.Text, out double wynik))
+                {
+                    if (wynik < 0) poprawneDane = false;
+                }
+                else
+                {
+                    poprawneDane = false;
+                }
+                pole.Background = poprawneDane ? Brushes.White : Brushes.MistyRose;
+            }
+            if (TextBoxNazwaProduktu.Background == Brushes.White && TextBoxCenaProduktu.Background == Brushes.White && TextBoxIloscProduktu.Background == Brushes.White)
+            {
+                DodajProdukty.IsEnabled = true;
+            }
+            else
+            {
+                DodajProdukty.IsEnabled = false;
+            }
+            GenerujPodlad();
+        }
+        public void GenerujPodlad() 
+        {
+            string podgladProduktu = string.Empty;
+            podgladProduktu += $"Nazwa: {TextBoxNazwaProduktu.Text}\n";
+            podgladProduktu += $"Cena: {TextBoxCenaProduktu.Text}\n";
+            podgladProduktu += $"Ilość: {TextBoxIloscProduktu.Text}\n";
+            podgladProduktu += $"Kategoria: {(ComboBoxKategoriaProduktu.SelectedItem as ComboBoxItem)?.Content}\n";
+            podgladProduktu += $"Dostępność: {(CheckBoxCzyProduktDostepny.IsChecked == true ? "Dostępny" : "Niedostępny")}\n";
+            EtykietaPodglad.Text = podgladProduktu;
         }
     }
 }

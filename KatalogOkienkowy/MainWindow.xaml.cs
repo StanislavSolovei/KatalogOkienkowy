@@ -182,7 +182,30 @@ namespace KatalogOkienkowy
             Produkt nowyProdukt = new Produkt(nazwa, cena, kategoria, ilosc);
             nowyProdukt.Dostepny = dostepny;
             produkty.Add(nowyProdukt);
+            EtykietaKomunikat.Text = $"Dodano produkt: {nazwa}";
             AktualizujStatystyki();
+            WyczyscFormularz();
+        }
+        private void WyczyscFormularz()
+        {
+            TextBoxNazwaProduktu.Text = string.Empty;
+            TextBoxCenaProduktu.Text = string.Empty;
+            TextBoxIloscProduktu.Text = string.Empty;
+            ComboBoxKategoriaProduktu.SelectedIndex = -1;
+            CheckBoxCzyProduktDostepny.IsChecked = false;
+            EtykietaPodglad.Text = string.Empty;
+            TextBoxNazwaProduktu.Focus();
+        }
+
+        private void OdswiezStatystyki(object sender, RoutedEventArgs e)
+        {
+            AktualizujStatystyki();
+        }
+
+        private void WyczyscKlik(object sender, RoutedEventArgs e)
+        {
+            WyczyscFormularz();
+            EtykietaKomunikat.Text = "";
         }
     }
 }

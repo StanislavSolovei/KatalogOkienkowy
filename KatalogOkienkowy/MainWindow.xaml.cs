@@ -151,5 +151,38 @@ namespace KatalogOkienkowy
             podgladProduktu += $"Dostępność: {(CheckBoxCzyProduktDostepny.IsChecked == true ? "Dostępny" : "Niedostępny")}\n";
             EtykietaPodglad.Text = podgladProduktu;
         }
+
+        private void DodajProdukt(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(TextBoxNazwaProduktu.Text))
+            {
+                MessageBox.Show("Nazwa produktu nie może być pusta.", "Błąd", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            string nazwa = TextBoxNazwaProduktu.Text;
+
+            if (double.TryParse(TextBoxCenaProduktu.Text, out double cena) == false || cena < 0)
+            {
+                MessageBox.Show("Cena produktu musi być liczbą nieujemną", "Błąd", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            if (int.TryParse(TextBoxIloscProduktu.Text, out int ilosc) == false || ilosc < 0)
+            {
+                MessageBox.Show("Ilość produktu musi być liczbą całkowitą a nie ujemną", "Błąd", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            if(ComboBoxKategoriaProduktu.SelectedItem is not ComboBoxItem wybranaPozycja)
+            {
+                MessageBox.Show("Nie wybrano kategorii produktu", "Błąd", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            string kategoria = wybranaPozycja.Content.ToString() ?? "Brak kategorii";
+            bool dostepny = CheckBoxCzyProduktDostepny.IsChecked == true;
+
+            Produkt nowyProdukt = new Produkt(nazwa, cena, kategoria, ilosc);
+            nowyProdukt.Dostepny = dostepny;
+            produkty.Add(nowyProdukt);
+            AktualizujStatystyki();
+        }
     }
 }

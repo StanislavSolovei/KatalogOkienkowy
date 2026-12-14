@@ -43,6 +43,7 @@ namespace KatalogOkienkowy
         public int MinimalnyStan { get; set; }
         public string Kategoria;
         public int Ilosc;
+        public bool Dostepny { get; set; }
 
         public double WartoscMagazynu
         {
